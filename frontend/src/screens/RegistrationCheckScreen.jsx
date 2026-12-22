@@ -47,7 +47,7 @@ export function RegistrationCheckScreen({
 
       <p className="screen-subtitle">{t.s2Hint}</p>
 
-      <div className="option-list" role="group" aria-label={t.s2Title}>
+      <div className="option-list option-list--grid-2" role="group" aria-label={t.s2Title}>
         {options.map((opt) => (
           <button
             key={opt.id}

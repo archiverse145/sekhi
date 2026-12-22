@@ -50,7 +50,7 @@ export function NotSureScreen({
 
       <p className="screen-subtitle">{t.s2dHint}</p>
 
-      <div className="option-list" role="group" aria-label={t.s2dTitle}>
+      <div className="option-list option-list--grid-2" role="group" aria-label={t.s2dTitle}>
         {options.map((opt) => (
           <button
             key={opt.id}

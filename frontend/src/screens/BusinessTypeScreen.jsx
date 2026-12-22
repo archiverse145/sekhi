@@ -53,7 +53,7 @@ export function BusinessTypeScreen({
         />
       </div>
 
-      <div className="option-list" role="group" aria-label={t.s3Title}>
+      <div className="option-list option-list--cards-3" role="group" aria-label={t.s3Title}>
         {cards.map((card) => (
           <button
             key={card.id}

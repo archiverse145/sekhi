@@ -112,81 +112,83 @@ export function UdyamExistingScreen({
       <form className="form-stack" onSubmit={handleSubmit} noValidate>
         <p className="screen-subtitle">{t.s2aOrManual}</p>
 
-        <div className="field">
-          <label htmlFor="udyam-number">{t.s2aUdyamNumberLabel}</label>
-          <span id="udyam-number-help" className="field-hint">
-            {t.s2aUdyamNumberHelp}
-          </span>
-          <input
-            ref={numberInputRef}
-            id="udyam-number"
-            name="udyamNumber"
-            type="text"
-            value={details.udyamNumber}
-            placeholder="UDYAM-MH-12-0012345"
-            aria-describedby="udyam-number-help"
-            aria-invalid={showNumberError || Boolean(submitError && !isNumberValid)}
-            autoCorrect="off"
-            autoCapitalize="characters"
-            spellCheck={false}
-            enterKeyHint="next"
-            required
-            onChange={(e) => {
-              setSubmitError('');
-              onChangeDetails({ ...details, udyamNumber: e.target.value.toUpperCase() });
-            }}
-            onBlur={() => setTouchedNumber(true)}
-          />
-          {showNumberError && (
-            <p className="field-error" role="alert">
-              {t.s2aUdyamNumberError}
-            </p>
-          )}
-        </div>
+        <div className="form-grid-2">
+          <div className="field">
+            <label htmlFor="udyam-number">{t.s2aUdyamNumberLabel}</label>
+            <span id="udyam-number-help" className="field-hint">
+              {t.s2aUdyamNumberHelp}
+            </span>
+            <input
+              ref={numberInputRef}
+              id="udyam-number"
+              name="udyamNumber"
+              type="text"
+              value={details.udyamNumber}
+              placeholder="UDYAM-MH-12-0012345"
+              aria-describedby="udyam-number-help"
+              aria-invalid={showNumberError || Boolean(submitError && !isNumberValid)}
+              autoCorrect="off"
+              autoCapitalize="characters"
+              spellCheck={false}
+              enterKeyHint="next"
+              required
+              onChange={(e) => {
+                setSubmitError('');
+                onChangeDetails({ ...details, udyamNumber: e.target.value.toUpperCase() });
+              }}
+              onBlur={() => setTouchedNumber(true)}
+            />
+            {showNumberError && (
+              <p className="field-error" role="alert">
+                {t.s2aUdyamNumberError}
+              </p>
+            )}
+          </div>
 
-        <div className="field">
-          <label htmlFor="business-name">{t.s2aBusinessNameLabel}</label>
-          <input
-            ref={nameInputRef}
-            id="business-name"
-            name="businessName"
-            type="text"
-            value={details.businessName}
-            enterKeyHint="next"
-            required
-            aria-invalid={Boolean(submitError && !(details.businessName || '').trim())}
-            onChange={(e) => {
-              setSubmitError('');
-              onChangeDetails({ ...details, businessName: e.target.value });
-            }}
-          />
-        </div>
+          <div className="field">
+            <label htmlFor="business-name">{t.s2aBusinessNameLabel}</label>
+            <input
+              ref={nameInputRef}
+              id="business-name"
+              name="businessName"
+              type="text"
+              value={details.businessName}
+              enterKeyHint="next"
+              required
+              aria-invalid={Boolean(submitError && !(details.businessName || '').trim())}
+              onChange={(e) => {
+                setSubmitError('');
+                onChangeDetails({ ...details, businessName: e.target.value });
+              }}
+            />
+          </div>
 
-        <div className="field">
-          <label htmlFor="udyam-category">{t.s2aCategoryLabel}</label>
-          <select
-            id="udyam-category"
-            name="category"
-            value={details.category}
-            onChange={(e) => onChangeDetails({ ...details, category: e.target.value })}
-          >
-            <option value="">{t.s2aSelectCategory}</option>
-            <option value="Micro">{t.microName}</option>
-            <option value="Small">{t.smallName}</option>
-            <option value="Medium">{t.mediumName}</option>
-          </select>
-        </div>
+          <div className="field">
+            <label htmlFor="udyam-category">{t.s2aCategoryLabel}</label>
+            <select
+              id="udyam-category"
+              name="category"
+              value={details.category}
+              onChange={(e) => onChangeDetails({ ...details, category: e.target.value })}
+            >
+              <option value="">{t.s2aSelectCategory}</option>
+              <option value="Micro">{t.microName}</option>
+              <option value="Small">{t.smallName}</option>
+              <option value="Medium">{t.mediumName}</option>
+            </select>
+          </div>
 
-        <div className="field">
-          <label htmlFor="udyam-activity">{t.s2aActivityLabel}</label>
-          <input
-            id="udyam-activity"
-            name="activity"
-            type="text"
-            value={details.activity}
-            enterKeyHint="done"
-            onChange={(e) => onChangeDetails({ ...details, activity: e.target.value })}
-          />
+          <div className="field">
+            <label htmlFor="udyam-activity">{t.s2aActivityLabel}</label>
+            <input
+              id="udyam-activity"
+              name="activity"
+              type="text"
+              value={details.activity}
+              enterKeyHint="done"
+              onChange={(e) => onChangeDetails({ ...details, activity: e.target.value })}
+            />
+          </div>
         </div>
 
         {submitError && (
