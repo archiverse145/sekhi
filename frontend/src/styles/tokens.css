@@ -1,36 +1,41 @@
-/* Design tokens matching the high-contrast Indian gov-tech UI */
+/* Trustworthy translucent navy, white, and soft black palette */
 :root {
-  --color-bg: #f4f6f9;
-  --color-surface: #ffffff;
-  --color-surface-subtle: #f8fafc;
-  --color-border: #cbd5e1;
-  --color-border-strong: #94a3b8;
+  color-scheme: light;
 
-  --color-text: #0f172a;
+  --color-bg: #f5f7fa;
+  --color-bg-glow: rgb(23 48 84 / 0.06);
+  --color-surface: rgb(255 255 255 / 0.9);
+  --color-surface-solid: #ffffff;
+  --color-surface-subtle: rgb(23 48 84 / 0.045);
+  --color-border: rgb(23 48 84 / 0.16);
+  --color-border-strong: rgb(23 48 84 / 0.42);
+
+  --color-text: #111827;
   --color-text-muted: #475569;
 
-  --color-primary: #ea580c;
-  --color-primary-hover: #c2410c;
-  --color-primary-soft: #fff7ed;
+  --color-primary: rgb(23 48 84 / 0.92);
+  --color-primary-hover: #0f223d;
+  --color-primary-soft: rgb(23 48 84 / 0.07);
+  --color-primary-border: rgb(23 48 84 / 0.28);
   --color-primary-text: #ffffff;
 
-  --color-navy: #1e293b;
-  --color-navy-hover: #0f172a;
+  --color-navy: #173054;
+  --color-navy-hover: #0b1627;
 
-  --color-success: #15803d;
-  --color-success-soft: #f0fdf4;
-  --color-warning-bg: #fef3c7;
-  --color-warning-border: #d97706;
+  --color-success: #166534;
+  --color-success-soft: rgb(22 101 52 / 0.07);
+  --color-warning-bg: rgb(180 83 9 / 0.06);
+  --color-warning-border: rgb(180 83 9 / 0.38);
   --color-warning-text: #78350f;
-  --color-error: #b91c1c;
-  --color-error-soft: #fef2f2;
+  --color-error: #991b1b;
+  --color-error-soft: rgb(153 27 27 / 0.06);
 
-  --focus-ring: #0b57d0;
+  --focus-ring: #173054;
   --radius-sm: 0.5rem;
   --radius-md: 0.75rem;
   --radius-lg: 1rem;
-  --shadow-sm: 0 1px 2px rgb(15 23 42 / 0.06);
-  --shadow-md: 0 8px 24px rgb(15 23 42 / 0.12);
+  --shadow-sm: 0 2px 10px rgb(17 24 39 / 0.05);
+  --shadow-md: 0 12px 32px rgb(17 24 39 / 0.14);
 
   --target-size: 44px;
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari",

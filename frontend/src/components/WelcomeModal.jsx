@@ -17,9 +17,19 @@ export function WelcomeModal({ isOpen, onClose, t, isSpeaking, onSpeak }) {
   return (
     <ModalDialog isOpen={isOpen} onClose={onClose} titleId={titleId}>
       <div className="screen-top">
-        <h1 id={titleId} className="screen-title">
-          {t.welcomeTitle}
-        </h1>
+        <div className="brand-wrap">
+          <img
+            src="/logo.png"
+            alt=""
+            aria-hidden="true"
+            className="brand-logo brand-logo--sm"
+            width="28"
+            height="28"
+          />
+          <h1 id={titleId} className="screen-title">
+            {t.welcomeTitle}
+          </h1>
+        </div>
         <ListenButton
           t={t}
           isSpeaking={isSpeaking}

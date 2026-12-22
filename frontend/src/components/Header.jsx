@@ -23,7 +23,16 @@ export function Header({
           >
             <span aria-hidden="true">←</span> {t.back}
           </button>
-          <span className="brand-label">{t.appName}</span>
+          <div className="brand-wrap">
+            <img
+              src="/logo.png"
+              alt="Secksathi"
+              className="brand-logo"
+              width="32"
+              height="32"
+            />
+            <span className="brand-label">Secksathi · {t.appName}</span>
+          </div>
         </div>
 
         <div className="header-actions">

@@ -304,6 +304,18 @@ export function App() {
         )}
       </main>
 
+      <footer className="app-footer">
+        <img
+          src="/logo.png"
+          alt=""
+          aria-hidden="true"
+          className="brand-logo brand-logo--sm"
+          width="24"
+          height="24"
+        />
+        <span>Secksathi · {t.appName}</span>
+      </footer>
+
       <WelcomeModal
         isOpen={welcomeOpen}
         onClose={handleCloseWelcome}
