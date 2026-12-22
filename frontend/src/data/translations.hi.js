@@ -109,6 +109,7 @@ export const HI_COPY = {
 
   // Why Register Popup
   whyTitle: 'पंजीकरण क्यों करें?',
+  whyBenefitsHeading: 'लाभ (Benefits)',
   whyBullet1: 'स्थायी पंजीकरण और पहचान संख्या। नवीनीकरण की आवश्यकता नहीं।',
   whyBullet2: 'कागज-रहित, स्व-घोषणा पर आधारित।',
   whyBullet3: 'GeM और SAMADHAAN पर पंजीकरण कर सकते हैं।',

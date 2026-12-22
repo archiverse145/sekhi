@@ -11,14 +11,7 @@ export function BeforeRegisterScreen({
   isSpeaking,
   onSpeak,
 }) {
-  const bullets = [
-    t.s4Bullet1,
-    t.s4Bullet2,
-    t.s4Bullet3,
-    t.s4Bullet4,
-    t.s4Bullet5,
-    t.s4Bullet6,
-  ];
+  const bullets = [t.s4Bullet4, t.s4Bullet5, t.s4Bullet6];
 
   const spokenText = [t.s4Title, ...bullets, t.s4WarningText].join(' ');
 

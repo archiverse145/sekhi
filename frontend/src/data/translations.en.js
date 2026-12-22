@@ -109,6 +109,7 @@ export const EN_COPY = {
 
   // Why Register Popup
   whyTitle: 'Why register?',
+  whyBenefitsHeading: 'Benefits',
   whyBullet1: 'Permanent registration and ID number. No renewal.',
   whyBullet2: 'Paperless, based on self-declaration.',
   whyBullet3: 'May register on GeM and SAMADHAAN.',

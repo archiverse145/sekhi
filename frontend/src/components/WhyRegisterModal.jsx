@@ -6,6 +6,9 @@ export function WhyRegisterModal({ isOpen, onClose, t, isSpeaking, onSpeak }) {
   const titleId = useId();
 
   const bullets = [
+    t.s4Bullet1,
+    t.s4Bullet2,
+    t.s4Bullet3,
     t.whyBullet1,
     t.whyBullet2,
     t.whyBullet3,
@@ -14,7 +17,7 @@ export function WhyRegisterModal({ isOpen, onClose, t, isSpeaking, onSpeak }) {
     t.whyBullet6,
   ];
 
-  const spokenText = `${t.whyTitle}. ${bullets.join(' ')}`;
+  const spokenText = `${t.whyTitle}. ${t.whyBenefitsHeading}. ${bullets.join(' ')}`;
 
   return (
     <ModalDialog isOpen={isOpen} onClose={onClose} titleId={titleId}>
@@ -38,6 +41,10 @@ export function WhyRegisterModal({ isOpen, onClose, t, isSpeaking, onSpeak }) {
           onClick={() => onSpeak(spokenText)}
         />
       </div>
+
+      <h2 style={{ fontSize: '1rem', color: 'var(--color-navy)', margin: 0 }}>
+        {t.whyBenefitsHeading}
+      </h2>
 
       <ul className="clean-list">
         {bullets.map((item) => (
