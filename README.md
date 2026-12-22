@@ -31,6 +31,10 @@ npm run dev
 ```
 Open `http://localhost:5173`.
 
+### 3. Deploying on Vercel (Multi-Service)
+- Root `vercel.json` configures both `backend` (FastAPI) and `frontend` (Vite) services and rewrites `/api/(.*)` to `backend`.
+- Add `SARVAM_API_KEY` in **Vercel Project Settings -> Environment Variables** (no `VITE_API_BASE_URL` needed when deployed together via `vercel.json`).
+
 ## Security Notes
 - `SARVAM_API_KEY` stays strictly on the backend (`backend/.env` or hosting env vars) and is never placed in frontend code.
 - Never collects Udyam passwords, OTPs, or Aadhaar numbers, and never claims anything is submitted, verified, or approved.
