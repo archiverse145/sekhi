@@ -26,12 +26,12 @@ export function Header({
           <div className="brand-wrap">
             <img
               src="/logo.png"
-              alt="Secksathi"
+              alt="Sekhi"
               className="brand-logo"
               width="32"
               height="32"
             />
-            <span className="brand-label">Secksathi · {t.appName}</span>
+            <span className="brand-label">Sekhi · {t.appName}</span>
           </div>
         </div>
 

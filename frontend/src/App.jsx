@@ -313,7 +313,7 @@ export function App() {
           width="24"
           height="24"
         />
-        <span>Secksathi · {t.appName}</span>
+        <span>Sekhi · {t.appName}</span>
       </footer>
 
       <WelcomeModal
