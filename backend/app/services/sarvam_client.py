@@ -124,7 +124,7 @@ class SarvamClient:
             form_data["language_code"] = language_code
 
         files = {
-            "file": (filename or "recording.webm", audio_bytes, content_type or "audio/webm")
+            "file": (filename or "recording.webm", audio_bytes, (content_type or "audio/webm").split(";")[0])
         }
 
         async with httpx.AsyncClient(timeout=self._settings.request_timeout_seconds) as client:
