@@ -4,7 +4,7 @@ from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 
 from app.config import Settings, get_settings
 from app.schemas import STTResponse, TTSRequest, TTSResponse
-from app.services.intent_matcher import match_intent
+from app.services.llm_intent import understand
 from app.services.sarvam_client import (
     SarvamAPIError,
     SarvamClient,
@@ -70,8 +70,8 @@ async def transcribe_speech(
                 )
             except SarvamAPIError:
                 english_text = transcript
+        match = await understand(client, screen, transcript, english_text)
 
-        match = match_intent(screen=screen, transcript=transcript, english_text=english_text)
         return STTResponse(
             transcript=transcript,
             english_text=english_text,
