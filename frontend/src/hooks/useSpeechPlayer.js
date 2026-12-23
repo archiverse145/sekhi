@@ -1,35 +1,24 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { requestTts } from '../services/api';
 
-function base64ToBlobUrl(base64, mimeType) {
-  const byteChars = atob(base64);
-  const bytes = new Uint8Array(byteChars.length);
-  for (let i = 0; i < byteChars.length; i += 1) {
-    bytes[i] = byteChars.charCodeAt(i);
-  }
-  const blob = new Blob([bytes], { type: mimeType });
-  return URL.createObjectURL(blob);
-}
+// Audio already fetched, so replaying a screen is instant
+const cache = new Map();
 
 export function useSpeechPlayer({ languageCode, fallbackNoticeText, errorNoticeText }) {
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [statusMessage, setStatusMessage] = useState('');
   const audioRef = useRef(null);
-  const objectUrlRef = useRef('');
+  const busyRef = useRef(false);
+  const runRef = useRef(0); // goes up on every stop, so old requests are ignored
 
   const stop = useCallback(() => {
+    runRef.current += 1;
+    busyRef.current = false;
     if (audioRef.current) {
       audioRef.current.pause();
-      audioRef.current.currentTime = 0;
       audioRef.current = null;
     }
-    if (objectUrlRef.current) {
-      URL.revokeObjectURL(objectUrlRef.current);
-      objectUrlRef.current = '';
-    }
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-    }
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     setIsSpeaking(false);
   }, []);
 
@@ -40,46 +29,49 @@ export function useSpeechPlayer({ languageCode, fallbackNoticeText, errorNoticeT
       const clean = (text || '').trim();
       if (!clean) return;
 
-      if (isSpeaking) {
+      // Second press means stop
+      if (busyRef.current) {
         stop();
         return;
       }
 
+      stop();
+      const run = runRef.current;
+      busyRef.current = true;
       setStatusMessage('');
       setIsSpeaking(true);
 
       try {
-        const res = await requestTts(clean, languageCode);
-        const url = base64ToBlobUrl(res.audio_base64, res.mime_type || 'audio/wav');
-        objectUrlRef.current = url;
-        const audio = new Audio(url);
+        const key = `${languageCode}|${clean}`;
+        let src = cache.get(key);
+        if (!src) {
+          const res = await requestTts(clean, languageCode);
+          src = `data:${res.mime_type || 'audio/wav'};base64,${res.audio_base64}`;
+          cache.set(key, src);
+        }
+        if (run !== runRef.current) return; // stopped while loading
+
+        const audio = new Audio(src);
         audioRef.current = audio;
-        audio.onended = () => stop();
-        audio.onerror = () => {
+        audio.onended = stop;
+        await audio.play();
+      } catch {
+        if (run !== runRef.current) return;
+        if (!('speechSynthesis' in window)) {
           stop();
           setStatusMessage(errorNoticeText);
-        };
-        await audio.play();
-        return;
-      } catch {
-        // Fallback to browser Web Speech API so "Listen" remains helpful if Sarvam key is not set yet
-        if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-          const utterance = new SpeechSynthesisUtterance(clean);
-          utterance.lang = languageCode;
-          utterance.onend = () => setIsSpeaking(false);
-          utterance.onerror = () => {
-            setIsSpeaking(false);
-            setStatusMessage(errorNoticeText);
-          };
-          setStatusMessage(fallbackNoticeText);
-          window.speechSynthesis.speak(utterance);
           return;
         }
-        setIsSpeaking(false);
-        setStatusMessage(errorNoticeText);
+        const utterance = new SpeechSynthesisUtterance(clean);
+        utterance.lang = languageCode;
+        utterance.onend = () => {
+          if (run === runRef.current) stop();
+        };
+        setStatusMessage(fallbackNoticeText);
+        window.speechSynthesis.speak(utterance);
       }
     },
-    [isSpeaking, languageCode, stop, fallbackNoticeText, errorNoticeText]
+    [languageCode, stop, fallbackNoticeText, errorNoticeText]
   );
 
   return { isSpeaking, speak, stop, statusMessage };
