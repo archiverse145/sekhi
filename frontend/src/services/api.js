@@ -83,3 +83,27 @@ export async function parseCertificateUpload(file) {
   }
   return res.json();
 }
+
+export async function parseFssaiUtterance(text) {
+  const res = await fetch(buildUrl('/api/fssai/parse'), {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ text }),
+  });
+  if (!res.ok) {
+    throw new Error(await parseError(res));
+  }
+  return res.json();
+}
+
+export async function evaluateFssaiJourney(facts, previousFacts = null) {
+  const res = await fetch(buildUrl('/api/fssai/evaluate'), {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ facts, previous_facts: previousFacts }),
+  });
+  if (!res.ok) {
+    throw new Error(await parseError(res));
+  }
+  return res.json();
+}

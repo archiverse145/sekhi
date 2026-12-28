@@ -1,0 +1,43 @@
+{
+  "version": "2026.04.1",
+  "effective_date": "2026-04-01",
+  "source_order": "FSSAI Order dated 13 March 2026 (effective 1 April 2026) & FoSCoS Kind of Business (KoB) Eligibility Matrix",
+  "thresholds": {
+    "registration_max_turnover_inr": 15000000,
+    "state_max_turnover_inr": 500000000,
+    "registration_max_daily_kg": 100
+  },
+  "fees_inr_per_year": {
+    "registration": "100",
+    "state_licence": "2000-5000",
+    "central_licence": "7500"
+  },
+  "catering_kobs": ["catering", "caterer", "hotel_restaurant", "cloud_kitchen_catering"],
+  "documents": {
+    "registration": [
+      {"id": "photo_id", "label": "Applicant Photo ID (Aadhaar / PAN / Voter ID)"},
+      {"id": "passport_photo", "label": "Passport-size Photograph of Applicant"},
+      {"id": "premises_proof", "label": "Premises Address Proof (Rent Agreement / Utility Bill + NOC)"},
+      {"id": "product_fsms", "label": "Food Category / Product List & FSMS Hygiene Declaration"}
+    ],
+    "state_licence": [
+      {"id": "photo_id", "label": "Proprietor / Partner Photo ID & Address Proof"},
+      {"id": "premises_proof", "label": "Premises Ownership / Rent Agreement + Local NOC"},
+      {"id": "unit_layout", "label": "Blueprint / Layout Plan of Processing Unit"},
+      {"id": "machinery_list", "label": "List of Equipment & Machinery with Installed Capacity"},
+      {"id": "water_report", "label": "NABL-Accredited Water Potability Test Report"},
+      {"id": "form_ix_fsms", "label": "Form IX Nomination & FSMS Plan"}
+    ],
+    "central_licence": [
+      {"id": "photo_id", "label": "Authorized Signatory Photo ID & Board Resolution / Form IX"},
+      {"id": "premises_proof", "label": "Multi-state / Premises Ownership & NOC"},
+      {"id": "unit_layout", "label": "Detailed Processing Layout & Equipment List"},
+      {"id": "water_report", "label": "NABL Water Report & Product Recall Plan"},
+      {"id": "iec_or_scope", "label": "IEC Code / E-commerce or Multi-State Declaration"}
+    ]
+  },
+  "escalation_authority": {
+    "UP": "District Designated Officer / Food Safety Officer (UP FSDA) or FoSCoS Helpdesk",
+    "DEFAULT": "District Designated Officer (State FDA) or FoSCoS Helpdesk"
+  }
+}

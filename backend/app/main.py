@@ -1,19 +1,19 @@
-"""FastAPI entrypoint for the Voice-First Udyam Registration Guide."""
+"""FastAPI entrypoint for Sekhi: Voice-First FSSAI Navigator."""
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import get_settings
-from app.routers import certificate, translate, voice
+from app.routers import certificate, fssai, translate, voice
 from app.schemas import HealthResponse
 
 
 settings = get_settings()
 
 app = FastAPI(
-    title="Udyam Voice Guide API",
+    title="Sekhi FSSAI Voice Navigator API",
     version="1.0.0",
-    description="Sarvam AI proxy for TTS, STT, Indian language translation, and Udyam certificate parsing.",
+    description="Deterministic FSSAI eligibility, 4-status Decision Pack, Hinglish speech parsing, and Sarvam AI TTS/STT.",
 )
 
 app.add_middleware(
@@ -24,6 +24,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.include_router(fssai.router)
 app.include_router(voice.router)
 app.include_router(translate.router)
 app.include_router(certificate.router)
