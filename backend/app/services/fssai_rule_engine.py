@@ -69,7 +69,7 @@ def evaluate_fssai(facts: Dict[str, Any], previous_facts: Optional[Dict[str, Any
     elif occ_catering == "ambiguous":
         pathway = "UNRESOLVED"
         escalation_needed = True
-        escalation_reason = "Mixed Kind of Business: namkeen manufacturing + occasional event catering (catering has no Registration tier)."
+        escalation_reason = "Mixed Kind of Business: namkeen manufacturing + occasional event catering (post-2026 advisories conflict on sub-₹1.5 Cr catering; flagged for UP FSDA clarification)."
     elif occ_catering == "yes" or primary_kob in rules["catering_kobs"]:
         if turnover is not None and turnover <= th["state_max_turnover_inr"]:
             pathway = "State Licence (Form B)"
@@ -95,7 +95,7 @@ def evaluate_fssai(facts: Dict[str, Any], previous_facts: Optional[Dict[str, Any
         if daily_kg is not None and daily_kg > th["registration_max_daily_kg"]:
             reason_parts.append(f"daily output {daily_kg:g} kg/day exceeds 100 kg/day limit")
         if occ_catering == "yes" or primary_kob in rules["catering_kobs"]:
-            reason_parts.append("catering KoB has no Registration tier")
+            reason_parts.append("catering KoB requires clarification / State Licence review under post-2026 rules")
         if interstate_ecom or export_central:
             reason_parts.append("inter-state/e-commerce/export requires Central Licence")
         refusal_message = (
@@ -141,7 +141,7 @@ def evaluate_fssai(facts: Dict[str, Any], previous_facts: Optional[Dict[str, Any
         reg_cond = "CONDITIONAL" if (turnover is not None and turnover <= th["registration_max_turnover_inr"] and not interstate_ecom) else "INAPPLICABLE"
         decision_pack.extend([
             {"item": "FSSAI Registration (Form A · ₹100/yr)", "status": reg_cond,
-             "evidence": "Turnover fits ≤ ₹1.5 Cr; ONLY valid if output ≤ 100 kg/day and no catering." if reg_cond == "CONDITIONAL" else "Exceeds Form A limits."},
+             "evidence": "Turnover fits ≤ ₹1.5 Cr; valid IF output ≤ 100 kg/day and catering KoB is cleared." if reg_cond == "CONDITIONAL" else "Exceeds Form A limits."},
             {"item": "State Licence (Form B · ₹2k–5k/yr)", "status": "CONDITIONAL",
              "evidence": "Required if catering KoB applies or daily output > 100 kg/day."},
             {"item": "Central Licence (Form B)", "status": "INAPPLICABLE",

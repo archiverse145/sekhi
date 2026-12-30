@@ -1,0 +1,162 @@
+{
+  "api_latency_ms": [
+    {
+      "endpoint": "GET /api/health",
+      "n": 50,
+      "p50_ms": 1.98,
+      "p95_ms": 2.59,
+      "max_ms": 4.3
+    },
+    {
+      "endpoint": "POST /api/fssai/parse",
+      "n": 50,
+      "p50_ms": 2.75,
+      "p95_ms": 19.3,
+      "max_ms": 28.02
+    },
+    {
+      "endpoint": "POST /api/fssai/evaluate",
+      "n": 50,
+      "p50_ms": 2.75,
+      "p95_ms": 21.0,
+      "max_ms": 28.59
+    }
+  ],
+  "stress_total": 16,
+  "stress_passed": 15,
+  "stress_failures": [
+    {
+      "id": "HI-DV",
+      "type": "devanagari",
+      "ok": false,
+      "got_t": null,
+      "exp_t": 8000000,
+      "warn_triggered": false
+    }
+  ],
+  "stress_results": [
+    {
+      "id": "LK-18",
+      "type": "lookalike",
+      "ok": true,
+      "got_t": 1800000,
+      "exp_t": 1800000,
+      "warn_triggered": true
+    },
+    {
+      "id": "LK-80",
+      "type": "lookalike",
+      "ok": true,
+      "got_t": 8000000,
+      "exp_t": 8000000,
+      "warn_triggered": true
+    },
+    {
+      "id": "LK-15",
+      "type": "lookalike",
+      "ok": true,
+      "got_t": 1500000,
+      "exp_t": 1500000,
+      "warn_triggered": true
+    },
+    {
+      "id": "LK-50",
+      "type": "lookalike",
+      "ok": true,
+      "got_t": 5000000,
+      "exp_t": 5000000,
+      "warn_triggered": true
+    },
+    {
+      "id": "LK-13",
+      "type": "lookalike",
+      "ok": true,
+      "got_t": 1300000,
+      "exp_t": 1300000,
+      "warn_triggered": true
+    },
+    {
+      "id": "LK-30",
+      "type": "lookalike",
+      "ok": true,
+      "got_t": 3000000,
+      "exp_t": 3000000,
+      "warn_triggered": true
+    },
+    {
+      "id": "CP-01",
+      "type": "compound",
+      "ok": true,
+      "got_t": 18000000,
+      "exp_t": 18000000,
+      "warn_triggered": false
+    },
+    {
+      "id": "CP-02",
+      "type": "compound",
+      "ok": true,
+      "got_t": 15000000,
+      "exp_t": 15000000,
+      "warn_triggered": false
+    },
+    {
+      "id": "CP-03",
+      "type": "compound",
+      "ok": true,
+      "got_t": 25000000,
+      "exp_t": 25000000,
+      "warn_triggered": false
+    },
+    {
+      "id": "CP-04",
+      "type": "correction",
+      "ok": true,
+      "got_t": 18000000,
+      "exp_t": 18000000,
+      "warn_triggered": false
+    },
+    {
+      "id": "BD-T1",
+      "type": "boundary",
+      "ok": true,
+      "got_p": "Registration (Form A)",
+      "exp_p": "Registration (Form A)"
+    },
+    {
+      "id": "BD-T2",
+      "type": "boundary",
+      "ok": true,
+      "got_p": "State Licence (Form B)",
+      "exp_p": "State Licence (Form B)"
+    },
+    {
+      "id": "BD-C1",
+      "type": "boundary",
+      "ok": true,
+      "got_p": "State Licence (Form B)",
+      "exp_p": "State Licence (Form B)"
+    },
+    {
+      "id": "BD-S1",
+      "type": "boundary",
+      "ok": true,
+      "got_p": "State Licence (Form B)",
+      "exp_p": "State Licence (Form B)"
+    },
+    {
+      "id": "BD-S2",
+      "type": "boundary",
+      "ok": true,
+      "got_p": "Central Licence (Form B)",
+      "exp_p": "Central Licence (Form B)"
+    },
+    {
+      "id": "HI-DV",
+      "type": "devanagari",
+      "ok": false,
+      "got_t": null,
+      "exp_t": 8000000,
+      "warn_triggered": false
+    }
+  ]
+}
