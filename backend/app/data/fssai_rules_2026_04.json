@@ -1,6 +1,7 @@
 {
   "version": "2026.04.1",
   "effective_date": "2026-04-01",
+  "doc_id": "FSSAI-RCD-01002-1-2021-PART1",
   "source_order": "FSSAI F.No. RCD-01002/1/2021-Regulatory-FSSAI-Part(1) (Gazette 10 Mar 2026; Order 13 Mar 2026, eff. 1 Apr 2026) & FoSCoS KoB Matrix",
   "thresholds": {
     "registration_max_turnover_inr": 15000000,
@@ -11,6 +12,50 @@
     "registration": "100",
     "state_licence": "2000-5000",
     "central_licence": "7500"
+  },
+  "clauses": {
+    "SCHEDULE_4_HYGIENE": {
+      "doc_id": "FSS-REG-2011-SCH4",
+      "clause_id": "SCH-4-PART-I-II",
+      "effective_date": "2011-08-05",
+      "title": "Schedule 4 Sanitary & Hygienic Requirements",
+      "summary": "Mandatory baseline food-safety and hygiene norms for all food business operators."
+    },
+    "REG_FORM_A_2026": {
+      "doc_id": "FSSAI-RCD-01002-1-2021-PART1",
+      "clause_id": "ORDER-2026-03-13-REG-LIMIT",
+      "effective_date": "2026-04-01",
+      "title": "Basic Registration (Form A) Revised Threshold",
+      "summary": "Annual turnover up to Rs. 1.5 crore and manufacturing output <= 100 kg/L per day, single-state, no import/export or e-commerce. Fee Rs. 100/year; perpetual validity subject to annual compliance."
+    },
+    "STATE_FORM_B_2026": {
+      "doc_id": "FSSAI-RCD-01002-1-2021-PART1",
+      "clause_id": "ORDER-2026-03-13-STATE-BAND",
+      "effective_date": "2026-04-01",
+      "title": "State Licence (Form B) Threshold & Capacity",
+      "summary": "Annual turnover > Rs. 1.5 crore up to Rs. 50 crore, OR manufacturing output > 100 kg/L per day, single-state. Fee Rs. 2,000-5,000/year."
+    },
+    "CENTRAL_FORM_B_2026": {
+      "doc_id": "FSSAI-RCD-01002-1-2021-PART1",
+      "clause_id": "FOSCOS-KOB-CENTRAL-TRIGGERS",
+      "effective_date": "2026-04-01",
+      "title": "Central Licence (Form B) Triggers",
+      "summary": "Annual turnover > Rs. 50 crore, OR multi-state/inter-state operations, e-commerce, import/export, or central premises (airport/railway). Fee Rs. 7,500/year."
+    },
+    "CATERING_KOB_AMBIGUITY": {
+      "doc_id": "FOSCOS-KOB-MATRIX-2026",
+      "clause_id": "KOB-CATERING-MIXED-REVIEW",
+      "effective_date": "2026-04-01",
+      "title": "Mixed Manufacturing + Occasional Catering Review",
+      "summary": "Secondary advisories conflict on sub-Rs. 1.5 Cr occasional event catering alongside manufacturing. Sekhi halts mock drafts and escalates to the District Designated Officer rather than guessing."
+    },
+    "DOC_CONFLICT_HOLD": {
+      "doc_id": "SEKHI-SAFETY-PROTOCOL",
+      "clause_id": "CONFLICT-VERBAL-VS-DOC",
+      "effective_date": "2026-04-01",
+      "title": "Verbal vs Document Turnover Conflict Hold",
+      "summary": "When owner-stated turnover diverges from an uploaded GST/turnover document by > Rs. 1 lakh, Sekhi halts the mock draft and generates an escalation note."
+    }
   },
   "catering_kobs": ["catering", "caterer", "hotel_restaurant", "cloud_kitchen_catering"],
   "documents": {
@@ -36,8 +81,11 @@
       {"id": "iec_or_scope", "label": "IEC Code / E-commerce or Multi-State Declaration"}
     ]
   },
+  "optional_verification_documents": [
+    {"id": "gst_turnover_bill", "label": "GST Return / Annual Turnover Bill (for verbal-vs-doc verification)"}
+  ],
   "escalation_authority": {
-    "UP": "District Designated Officer / Food Safety Officer (UP FSDA) or FoSCoS Helpdesk",
+    "UP": "District Designated Officer / Food Safety Officer (UP FSDA, Lucknow) or FoSCoS Helpdesk",
     "DEFAULT": "District Designated Officer (State FDA) or FoSCoS Helpdesk"
   }
 }

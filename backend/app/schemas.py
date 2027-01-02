@@ -37,6 +37,8 @@ class STTResponse(BaseModel):
     matched_option: str | None = None
     matched_label: str | None = None
     confidence: Literal["high", "medium", "none"] = "none"
+    audio_retained: bool = False
+    privacy_note: str = "Raw voice audio discarded immediately after transcription."
 
 
 class TranslateRequest(BaseModel):

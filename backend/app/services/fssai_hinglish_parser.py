@@ -69,7 +69,7 @@ def _extract_turnover_inr(text: str) -> Dict[str, Any]:
 
 def _extract_capacity_kg(text: str) -> Any:
     low = text.lower()
-    m = re.search(r"(\d+(?:\.\d+)?)\s*(kg|kilo|kilogram|litre|liter|litres|l)\s*(?:per\s*day|daily|roz|rozana|/day)?", low)
+    m = re.search(r"(\d+(?:\.\d+)?)\s*(kg|kilo|kilogram|litre|liter|litres|l)\b\s*(?:per\s*day|daily|roz|rozana|/day)?", low)
     if m:
         return float(m.group(1))
     return None

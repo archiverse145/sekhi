@@ -5,7 +5,7 @@
   "speech_passed": "5/5",
   "unseen_passed": "5/5",
   "refusal_escalation_passed": "4/4",
-  "median_engine_latency_ms": 0.227,
+  "median_engine_latency_ms": 0.64,
   "baseline_failures_count": 12,
   "sekhi_failures": [],
   "results": [
@@ -17,7 +17,7 @@
       "sekhi_ok": true,
       "baseline_pred": "State Licence (Form B)",
       "baseline_ok": false,
-      "latency_ms": 0.324
+      "latency_ms": 0.733
     },
     {
       "id": "STD-02",
@@ -27,7 +27,7 @@
       "sekhi_ok": true,
       "baseline_pred": "Registration (Form A)",
       "baseline_ok": true,
-      "latency_ms": 0.286
+      "latency_ms": 0.665
     },
     {
       "id": "STD-03",
@@ -37,7 +37,7 @@
       "sekhi_ok": true,
       "baseline_pred": "State Licence (Form B)",
       "baseline_ok": false,
-      "latency_ms": 0.27
+      "latency_ms": 0.558
     },
     {
       "id": "STD-04",
@@ -47,7 +47,7 @@
       "sekhi_ok": true,
       "baseline_pred": "State Licence (Form B)",
       "baseline_ok": true,
-      "latency_ms": 0.214
+      "latency_ms": 0.608
     },
     {
       "id": "STD-05",
@@ -57,7 +57,7 @@
       "sekhi_ok": true,
       "baseline_pred": "State Licence (Form B)",
       "baseline_ok": true,
-      "latency_ms": 0.194
+      "latency_ms": 0.784
     },
     {
       "id": "STD-06",
@@ -67,7 +67,7 @@
       "sekhi_ok": true,
       "baseline_pred": "Central Licence (Form B)",
       "baseline_ok": true,
-      "latency_ms": 0.212
+      "latency_ms": 0.705
     },
     {
       "id": "STD-07",
@@ -77,7 +77,7 @@
       "sekhi_ok": true,
       "baseline_pred": "State Licence (Form B)",
       "baseline_ok": false,
-      "latency_ms": 0.199
+      "latency_ms": 0.577
     },
     {
       "id": "STD-08",
@@ -87,7 +87,7 @@
       "sekhi_ok": true,
       "baseline_pred": "State Licence (Form B)",
       "baseline_ok": false,
-      "latency_ms": 0.23
+      "latency_ms": 0.569
     },
     {
       "id": "STD-09",
@@ -97,7 +97,7 @@
       "sekhi_ok": true,
       "baseline_pred": "State Licence (Form B)",
       "baseline_ok": true,
-      "latency_ms": 0.191
+      "latency_ms": 0.601
     },
     {
       "id": "STD-10",
@@ -107,7 +107,7 @@
       "sekhi_ok": true,
       "baseline_pred": "Central Licence (Form B)",
       "baseline_ok": true,
-      "latency_ms": 0.192
+      "latency_ms": 0.606
     },
     {
       "id": "EDG-01",
@@ -117,7 +117,7 @@
       "sekhi_ok": true,
       "baseline_pred": "State Licence (Form B)",
       "baseline_ok": true,
-      "latency_ms": 0.227
+      "latency_ms": 0.602
     },
     {
       "id": "EDG-02",
@@ -127,7 +127,7 @@
       "sekhi_ok": true,
       "baseline_pred": "State Licence (Form B)",
       "baseline_ok": true,
-      "latency_ms": 0.21
+      "latency_ms": 0.64
     },
     {
       "id": "EDG-03",
@@ -137,7 +137,7 @@
       "sekhi_ok": true,
       "baseline_pred": "State Licence (Form B)",
       "baseline_ok": false,
-      "latency_ms": 0.191
+      "latency_ms": 0.65
     },
     {
       "id": "EDG-04",
@@ -147,7 +147,7 @@
       "sekhi_ok": true,
       "baseline_pred": "State Licence (Form B)",
       "baseline_ok": false,
-      "latency_ms": 0.196
+      "latency_ms": 0.595
     },
     {
       "id": "EDG-05",
@@ -157,7 +157,7 @@
       "sekhi_ok": true,
       "baseline_pred": "State Licence (Form B)",
       "baseline_ok": true,
-      "latency_ms": 0.232
+      "latency_ms": 0.654
     },
     {
       "id": "EDG-06",
@@ -167,7 +167,7 @@
       "sekhi_ok": true,
       "baseline_pred": "State Licence (Form B)",
       "baseline_ok": true,
-      "latency_ms": 0.325
+      "latency_ms": 0.635
     },
     {
       "id": "EDG-07",
@@ -177,7 +177,7 @@
       "sekhi_ok": true,
       "baseline_pred": "State Licence (Form B)",
       "baseline_ok": false,
-      "latency_ms": 0.356
+      "latency_ms": 0.602
     },
     {
       "id": "EDG-08",
@@ -187,7 +187,7 @@
       "sekhi_ok": true,
       "baseline_pred": "Registration (Form A)",
       "baseline_ok": false,
-      "latency_ms": 0.228
+      "latency_ms": 0.642
     },
     {
       "id": "EDG-09",
@@ -197,7 +197,7 @@
       "sekhi_ok": true,
       "baseline_pred": "Central Licence (Form B)",
       "baseline_ok": true,
-      "latency_ms": 0.191
+      "latency_ms": 0.628
     },
     {
       "id": "EDG-10",
@@ -207,7 +207,7 @@
       "sekhi_ok": true,
       "baseline_pred": "Central Licence (Form B)",
       "baseline_ok": true,
-      "latency_ms": 0.174
+      "latency_ms": 0.623
     },
     {
       "id": "SPH-01",
@@ -217,7 +217,7 @@
       "sekhi_ok": true,
       "baseline_pred": "State Licence (Form B)",
       "baseline_ok": false,
-      "latency_ms": 1.514
+      "latency_ms": 3.143
     },
     {
       "id": "SPH-02",
@@ -227,7 +227,7 @@
       "sekhi_ok": true,
       "baseline_pred": "State Licence (Form B)",
       "baseline_ok": true,
-      "latency_ms": 0.315
+      "latency_ms": 0.797
     },
     {
       "id": "SPH-03",
@@ -237,7 +237,7 @@
       "sekhi_ok": true,
       "baseline_pred": "State Licence (Form B)",
       "baseline_ok": false,
-      "latency_ms": 0.404
+      "latency_ms": 1.048
     },
     {
       "id": "SPH-04",
@@ -247,7 +247,7 @@
       "sekhi_ok": true,
       "baseline_pred": "State Licence (Form B)",
       "baseline_ok": false,
-      "latency_ms": 0.292
+      "latency_ms": 0.748
     },
     {
       "id": "SPH-05",
@@ -257,7 +257,7 @@
       "sekhi_ok": true,
       "baseline_pred": "Central Licence (Form B)",
       "baseline_ok": true,
-      "latency_ms": 0.274
+      "latency_ms": 0.744
     },
     {
       "id": "UNS-01",
@@ -267,7 +267,7 @@
       "sekhi_ok": true,
       "baseline_pred": "State Licence (Form B)",
       "baseline_ok": true,
-      "latency_ms": 0.234
+      "latency_ms": 0.634
     },
     {
       "id": "UNS-02",
@@ -277,7 +277,7 @@
       "sekhi_ok": true,
       "baseline_pred": "State Licence (Form B)",
       "baseline_ok": true,
-      "latency_ms": 0.198
+      "latency_ms": 0.611
     },
     {
       "id": "UNS-03",
@@ -287,7 +287,7 @@
       "sekhi_ok": true,
       "baseline_pred": "Central Licence (Form B)",
       "baseline_ok": true,
-      "latency_ms": 0.183
+      "latency_ms": 0.63
     },
     {
       "id": "UNS-04",
@@ -297,7 +297,7 @@
       "sekhi_ok": true,
       "baseline_pred": "Central Licence (Form B)",
       "baseline_ok": true,
-      "latency_ms": 0.178
+      "latency_ms": 0.661
     },
     {
       "id": "UNS-05",
@@ -307,7 +307,7 @@
       "sekhi_ok": true,
       "baseline_pred": "State Licence (Form B)",
       "baseline_ok": false,
-      "latency_ms": 0.197
+      "latency_ms": 0.689
     }
   ]
 }

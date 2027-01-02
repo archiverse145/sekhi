@@ -1,11 +1,20 @@
-import { useCallback, useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Header } from './components/Header';
+import { PrivacyModal } from './components/PrivacyModal';
 import { useI18n } from './hooks/useI18n';
 import { useSpeechPlayer } from './hooks/useSpeechPlayer';
 import { FssaiNavigatorScreen } from './screens/FssaiNavigatorScreen';
 
 export function App() {
   const { languageCode, setLanguageCode, t, isTranslating, translateNotice } = useI18n();
+  const [step, setStep] = useState(1);
+  const [modalMode, setModalMode] = useState(null); // null | 'rules' | 'privacy'
+
+  const handleStepChange = useCallback((nextStep) => {
+    setStep(nextStep);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, []);
+
   const { isSpeaking, speak, stop, statusMessage } = useSpeechPlayer({
     languageCode,
     fallbackNoticeText: t.ttsFallbackNotice,
@@ -31,43 +40,51 @@ export function App() {
       </a>
 
       <Header
-        t={{ ...t, appName: 'FSSAI Voice Navigator', aboutMsme: '1 Apr 2026 Rules' }}
-        canGoBack={false}
-        onBack={() => {}}
-        onOpenAbout={() =>
-          speak(
-            '1 April 2026 ke FSSAI rule ke mutabik ₹1.5 crore tak turnover aur 100 kg per day tak manufacturing par Basic Registration Form A laagu hota hai.'
-          )
-        }
+        t={t}
+        onOpenRules={() => setModalMode('rules')}
+        onOpenPrivacy={() => setModalMode('privacy')}
         languageCode={languageCode}
         onChangeLanguage={handleLanguageChange}
       />
 
       <main id="main-content" className="main-container">
-        <div className="step-meta">
-          <span>Sekhi · Single-Journey FSSAI Navigator</span>
-          {isTranslating && <span className="translating-pill">{t.translating}</span>}
-        </div>
-
+        {isTranslating && (
+          <div className="notice-box" role="status" style={{ marginBottom: '0.6rem' }}>
+            {t.translating}
+          </div>
+        )}
         {translateNotice && (
-          <div className="notice-box" role="status" style={{ marginBottom: '0.75rem' }}>
+          <div className="notice-box" role="status" style={{ marginBottom: '0.6rem' }}>
             {translateNotice}
           </div>
         )}
-
         {statusMessage && (
-          <div className="notice-box" role="status" style={{ marginBottom: '0.75rem' }}>
+          <div className="notice-box" role="status" style={{ marginBottom: '0.6rem' }}>
             {statusMessage}
           </div>
         )}
 
         <FssaiNavigatorScreen
-          t={t}
           languageCode={languageCode}
           isSpeaking={isSpeaking}
           onSpeak={speak}
+          step={step}
+          onStepChange={handleStepChange}
         />
       </main>
+
+      <footer className="app-footer sekhi-footer">
+        <span>
+          <strong>Privacy Guardrail:</strong> Never asks for bank details, Aadhaar OTP, or passwords ·
+          Raw audio discarded after transcription · Single-journey FSSAI navigator (1 Apr 2026 rules)
+        </span>
+      </footer>
+
+      <PrivacyModal
+        open={Boolean(modalMode)}
+        mode={modalMode || 'privacy'}
+        onClose={() => setModalMode(null)}
+      />
     </div>
   );
 }

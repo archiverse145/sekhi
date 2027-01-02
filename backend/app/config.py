@@ -17,6 +17,8 @@ class Settings(BaseSettings):
     sarvam_tts_speaker: str = "shubh"
     sarvam_stt_model: str = "saaras:v4"
     sarvam_translate_model: str = "sarvam-translate:v1"
+    sarvam_llm_model: str = "sarvam-105b-conversations"
+    sarvam_ocr_model: str = "sarvam-document-intelligence:v1"
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
     request_timeout_seconds: float = 25.0
 

@@ -79,8 +79,13 @@ async def transcribe_speech(
             matched_option=match.option,
             matched_label=match.label,
             confidence=match.confidence,
+            audio_retained=False,
+            privacy_note="Raw voice audio discarded immediately after transcription.",
         )
     except SarvamNotConfiguredError as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
     except SarvamAPIError as exc:
         raise HTTPException(status_code=502, detail=exc.message) from exc
+    finally:
+        # Privacy invariant: discard raw audio immediately after transcription
+        del audio_bytes

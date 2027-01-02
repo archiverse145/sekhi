@@ -4,7 +4,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import get_settings
-from app.routers import certificate, fssai, translate, voice
+from app.routers import certificate, documents, fssai, translate, voice
 from app.schemas import HealthResponse
 
 
@@ -25,6 +25,7 @@ app.add_middleware(
 )
 
 app.include_router(fssai.router)
+app.include_router(documents.router)
 app.include_router(voice.router)
 app.include_router(translate.router)
 app.include_router(certificate.router)

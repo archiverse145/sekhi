@@ -19,8 +19,10 @@
   --color-primary-border: rgb(23 48 84 / 0.28);
   --color-primary-text: #ffffff;
 
-  --color-navy: #173054;
-  --color-navy-hover: #0b1627;
+  --color-navy: #1a2332;
+  --color-navy-btn: #1e2f4d;
+  --color-navy-hover: #0f172a;
+  --color-accent-yellow: #ffe600;
 
   --color-success: #166534;
   --color-success-soft: rgb(22 101 52 / 0.07);
